@@ -1,0 +1,58 @@
+.bt-ext-amount {
+  all: initial !important;
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  vertical-align: bottom !important;
+  color: inherit !important;
+  cursor: help !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  text-decoration: none !important;
+  -webkit-text-size-adjust: 100% !important;
+}
+
+.bt-ext-conversion,
+.bt-ext-original {
+  all: initial !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  color: inherit !important;
+  cursor: help !important;
+  font-family: inherit !important;
+  white-space: nowrap !important;
+}
+
+.bt-ext-conversion {
+  max-width: min(360px, 85vw) !important;
+  margin-bottom: 1px !important;
+  padding: 1px 3px !important;
+  border-radius: 3px !important;
+  background-color: rgba(230, 126, 34, 0.13) !important;
+  color: #b65c12 !important;
+  font-size: 0.72em !important;
+  font-weight: 650 !important;
+  line-height: 1.2 !important;
+  overflow-wrap: anywhere !important;
+  white-space: normal !important;
+}
+
+.bt-ext-original {
+  border-bottom: 1.5px dashed #e67e22 !important;
+  background-color: rgba(230, 126, 34, 0.1) !important;
+  font: inherit !important;
+  line-height: inherit !important;
+  text-decoration: none !important;
+}
+
+.bt-ext-amount:hover,
+.bt-ext-amount:focus-visible {
+  background-color: rgba(230, 126, 34, 0.2) !important;
+  outline: 2px solid rgba(230, 126, 34, 0.55) !important;
+  outline-offset: 2px !important;
+}
+
+.bt-ext-amount:hover .bt-ext-original,
+.bt-ext-amount:focus-visible .bt-ext-original {
+  background-color: rgba(230, 126, 34, 0.2) !important;
+}

@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>預算體感翻譯機</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+        color: #202b38;
+        background: #f5f7fa;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 320px;
+        max-height: 640px;
+        margin: 0;
+        padding: 20px;
+        overflow-y: auto;
+      }
+
+      h1 {
+        margin: 0 0 5px;
+        font-size: 18px;
+        letter-spacing: 0.02em;
+      }
+
+      .subtitle {
+        margin: 0 0 18px;
+        color: #687789;
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .setting {
+        margin: 0 0 16px;
+      }
+
+      .setting-label {
+        display: block;
+        margin-bottom: 7px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      select,
+      input[type="number"] {
+        min-width: 0;
+        height: 38px;
+        border: 1px solid #d5dde6;
+        border-radius: 8px;
+        background: #fff;
+        color: #202b38;
+        font: inherit;
+        font-size: 14px;
+      }
+
+      select {
+        width: 92px;
+        padding: 0 8px;
+      }
+
+      #display-unit {
+        width: 100%;
+        padding: 0 10px;
+      }
+
+      input[type="number"] {
+        flex: 1;
+        padding: 0 10px;
+      }
+
+      .unit {
+        align-self: center;
+        color: #687789;
+        font-size: 13px;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 42px;
+        padding: 0 1px;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .switch {
+        position: relative;
+        width: 42px;
+        height: 24px;
+      }
+
+      .switch input {
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+      }
+
+      .slider {
+        position: absolute;
+        inset: 0;
+        border-radius: 999px;
+        background: #b7c1cc;
+        cursor: pointer;
+        transition: background 150ms ease;
+      }
+
+      .slider::before {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #fff;
+        content: "";
+        transition: transform 150ms ease;
+      }
+
+      .switch input:checked + .slider {
+        background: #218c74;
+      }
+
+      .switch input:checked + .slider::before {
+        transform: translateX(18px);
+      }
+
+      .switch input:focus-visible + .slider {
+        outline: 3px solid #78b9ad;
+        outline-offset: 2px;
+      }
+
+      #status {
+        min-height: 18px;
+        margin: 11px 0 0;
+        color: #218c74;
+        font-size: 12px;
+      }
+
+      #status[data-error="true"] {
+        color: #b03a2e;
+      }
+
+      .note {
+        margin: 4px 0 0;
+        color: #778596;
+        font-size: 11px;
+        line-height: 1.55;
+      }
+
+      .scale-panel {
+        margin: 0 0 16px;
+        border-top: 1px solid #e0e6ed;
+        border-bottom: 1px solid #e0e6ed;
+      }
+
+      .scale-panel > summary,
+      .custom-panel > summary {
+        padding: 11px 0;
+        color: #202b38;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      .scale-controls {
+        display: grid;
+        gap: 7px;
+        padding: 0 0 12px;
+      }
+
+      .scale-editor {
+        border: 1px solid #e0e6ed;
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .scale-editor > summary {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 38px;
+        padding: 7px 9px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        list-style-position: inside;
+      }
+
+      .scale-editor > summary input {
+        accent-color: #218c74;
+      }
+
+      .scale-editor-fields {
+        display: grid;
+        gap: 8px;
+        padding: 0 9px 10px;
+      }
+
+      .scale-editor-fields label,
+      .custom-scale-form label {
+        display: grid;
+        gap: 4px;
+        color: #687789;
+        font-size: 11px;
+      }
+
+      .scale-editor-fields input,
+      .custom-scale-form input {
+        width: 100%;
+        height: 34px;
+        padding: 0 8px;
+        border: 1px solid #d5dde6;
+        border-radius: 6px;
+        background: #fff;
+        color: #202b38;
+        font: inherit;
+        font-size: 12px;
+      }
+
+      .custom-panel {
+        margin: 0 0 14px;
+      }
+
+      .custom-scale-form {
+        display: grid;
+        gap: 9px;
+        padding: 0 0 12px;
+      }
+
+      button {
+        min-height: 34px;
+        padding: 6px 10px;
+        border: 0;
+        border-radius: 7px;
+        background: #218c74;
+        color: #fff;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 650;
+      }
+
+      button:hover {
+        background: #176f5d;
+      }
+
+      .remove-scale {
+        background: #f8e9e7;
+        color: #a33a2e;
+      }
+
+      .remove-scale:hover {
+        background: #f2d8d4;
+      }
+
+      .scale-checkbox-label {
+        display: contents;
+      }
+
+      .site-list {
+        display: grid;
+        gap: 4px;
+        margin: 0 0 10px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .site-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .site-list button {
+        min-height: 26px;
+        padding: 2px 8px;
+        background: #f8e9e7;
+        color: #a33a2e;
+      }
+
+      #toggle-site {
+        width: 100%;
+        margin: 4px 0 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>預算體感翻譯機</h1>
+    <p class="subtitle">把預算換算成台灣民生與公共服務的具體尺度。</p>
+
+    <section class="setting" aria-labelledby="display-unit-label">
+      <label id="display-unit-label" class="setting-label" for="display-unit">預設顯示生活尺度</label>
+      <select id="display-unit"></select>
+      <p class="note">選定的換算會顯示在標記金額上方；其餘尺度可滑入查看。</p>
+    </section>
+
+    <details class="scale-panel" open>
+      <summary>卡片尺度與換算基準</summary>
+      <p class="note">勾選要放進資訊卡的尺度；展開項目可編輯顯示名稱、單位及基準值。</p>
+      <div id="scale-controls" class="scale-controls"></div>
+    </details>
+
+    <details class="custom-panel">
+      <summary>新增自訂尺度</summary>
+      <form id="custom-scale-form" class="custom-scale-form">
+        <label>
+          尺度名稱
+          <input name="title" type="text" maxlength="40" placeholder="例如：咖啡" required>
+        </label>
+        <label>
+          每個單位的價格（元）
+          <input name="reference-value" type="number" min="0.01" max="1000000000000000" step="any" placeholder="例如：120" required>
+        </label>
+        <label>
+          顯示單位
+          <input name="unit" type="text" maxlength="24" placeholder="例如：杯" required>
+        </label>
+        <button type="submit">新增尺度</button>
+      </form>
+    </details>
+
+    <details class="custom-panel" open>
+      <summary>網站範圍</summary>
+      <p class="note" id="site-note"></p>
+      <button id="toggle-site" type="button" hidden></button>
+      <ul id="site-list" class="site-list"></ul>
+    </details>
+
+    <div class="toggle-row">
+      <label for="enabled">啟用金額標記（所有已啟用網站）</label>
+      <label class="switch">
+        <input id="enabled" type="checkbox">
+        <span class="slider" aria-hidden="true"></span>
+      </label>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "manifest_version": 3,
+  "name": "你的稅金長這樣",
+  "version": "1.1.0",
+  "minimum_chrome_version": "100",
+  "description": "把國家預算翻譯成日常可理解的體感數字。",
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "你的稅金長這樣",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.gov.tw/*",
+        "*://*.pts.org.tw/*"
+      ],
+      "exclude_matches": [
+        "*://*/*login*",
+        "*://*/*logon*",
+        "*://*/*signin*",
+        "*://*/*sign-in*",
+        "*://*/*checkout*",
+        "*://*/*payment*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
