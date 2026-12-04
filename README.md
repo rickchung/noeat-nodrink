@@ -2,7 +2,9 @@
 
 ![Made with AI](https://img.shields.io/badge/Made%20with-AI-blue)
 
-![a screenshot](figures/screenshot.png)
+![A screenshot](figures/screenshot2.png)
+
+[使用範例圖。新聞來源為 pts.org.](https://news.pts.org.tw/article/836636)
 
 > 本專案是在 AI 工具輔助下建立的。程式碼、說明文件與設定檔主要由 AI 生成，並經維護者調整和審查。
 
